@@ -1,3 +1,5 @@
+name: peks48
 build:
+  cmake: .
   settings:
     board_root: .

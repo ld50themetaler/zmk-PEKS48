@@ -1,5 +1,8 @@
 #include "peks48.dtsi"
-#include <input/processors.dtsi>
+
+#include <dt-bindings/zmk/keys.h>
+#include <behaviors/runtime_macro.dtsi>
+#include <behaviors/runtime_tapdance.dtsi>
 
 &default_transform {
     col-offset = <6>;

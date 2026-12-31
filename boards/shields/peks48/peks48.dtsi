@@ -1,16 +1,12 @@
 #include <dt-bindings/zmk/matrix_transform.h>
-#include <input/processors.dtsi>
-#include <dt-bindings/zmk/input_transform.h>
 #include <physical_layouts.dtsi>
 
 / {
     chosen {
-        //zmk,kscan = &kscan0;
-        //zmk,matrix_transform = &default_transform;
         zmk,physical-layout = &peks48_physical_layout;
     };
 
-   peks48_physical_layout: peks48_physical_layout {
+    peks48_physical_layout: peks48_physical_layout {
         compatible = "zmk,physical-layout";
         display-name = "Default";
         transform = <&default_transform>;
@@ -79,30 +75,27 @@
             RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5)     RC(3,6) RC(3,7) RC(3,8) RC(3,9) RC(3,10) RC(3,11)
         >;
     };
-    
+
     kscan0: kscan {
         compatible = "zmk,kscan-gpio-matrix";
-        label = "KSCAN";
         diode-direction = "col2row";
-            row-gpios
-                = <&xiao_d 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> 
-                , <&xiao_d 1 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> 
-                , <&xiao_d 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> 
-                , <&xiao_d 3 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> 			
-                ;
-            col-gpios
-                = <&xiao_d 4 GPIO_ACTIVE_HIGH>
-                , <&xiao_d 5 GPIO_ACTIVE_HIGH> 
-                , <&xiao_d 6 GPIO_ACTIVE_HIGH> 
-                , <&xiao_d 7 GPIO_ACTIVE_HIGH> 
-                , <&xiao_d 8 GPIO_ACTIVE_HIGH> 
-                , <&xiao_d 9 GPIO_ACTIVE_HIGH> 
-                ; 
+        row-gpios
+            = <&xiao_d 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&xiao_d 1 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&xiao_d 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&xiao_d 3 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            ;
+        col-gpios
+            = <&xiao_d 4 GPIO_ACTIVE_HIGH>
+            , <&xiao_d 5 GPIO_ACTIVE_HIGH>
+            , <&xiao_d 6 GPIO_ACTIVE_HIGH>
+            , <&xiao_d 7 GPIO_ACTIVE_HIGH>
+            , <&xiao_d 8 GPIO_ACTIVE_HIGH>
+            , <&xiao_d 9 GPIO_ACTIVE_HIGH>
+            ;
     };
 
-    split_inputs {
-        #address-cells = <1>;
-        #size-cells = <0>;
-
+    bootloader_trigger: bootloader_trigger {
+        compatible = "zmk,cdc-acm-bootloader-trigger";
     };
 };
